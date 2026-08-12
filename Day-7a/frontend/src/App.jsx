@@ -9,7 +9,7 @@ const App = () => {
   console.log("hello");
 
   function getNotes() {
-    axios.get('http://localhost:3000/api/notes')
+    axios.get('https://backend-ncf1.onrender.com/api/notes')
       .then((res) => {
         setNotes(res.data.notes);
       })
@@ -23,7 +23,7 @@ const App = () => {
     e.preventDefault();
     const {Name, Description} = e.target.elements;
     
-    axios.post('http://localhost:3000/api/notes', {
+    axios.post('https://backend-ncf1.onrender.com/api/notes', {
       Name: Name.value,
       Description: Description.value
     })
@@ -33,7 +33,7 @@ const App = () => {
   }
 
   function handleDeleteNote(id) {
-    axios.delete(`http://localhost:3000/api/notes/${id}`)
+    axios.delete(`https://backend-ncf1.onrender.com/api/notes/${id}`)
       .then((res) => {
         getNotes();
       })
