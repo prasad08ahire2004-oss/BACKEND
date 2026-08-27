@@ -27,9 +27,13 @@ authRouter.post("/register" , async (req , res) => {
 
         const token = jwt.sign({
             id:user._id
-        },process.env.JWT_SECRET)
+        },process.env.JWT_SECRET , {expiresIn:"1h"})
+        // ye bata hai ki jo token hai vo kitne time mai expire ho jayega.
     
         res.cookie("jwt_token", token)
+        // client side par jwt_token is variable mai token ki value cookie storage mai set ho jati hai
+
+
         res.status(201).json({
             message:"user registered succesfully",
             user
@@ -38,7 +42,7 @@ authRouter.post("/register" , async (req , res) => {
 })
 
 
-
+//hum ne jo token register API mai banaya tha vo 1h mai expire ho jayega is liye hum login API banate hai.
 authRouter.post("/login" , async(req,res) => {
     const {email , password} = req.body
 
@@ -60,7 +64,7 @@ authRouter.post("/login" , async(req,res) => {
 
     const token = jwt.sign({
         id:user._id
-    },process.env.JWT_SECRET)
+    },process.env.JWT_SECRET , {expiresIn:"1h"})
 
     res.cookie("jwt_token" , token)
 
@@ -68,6 +72,27 @@ authRouter.post("/login" , async(req,res) => {
         message:"user logged in",
         user
     })
+})
+
+
+authRouter.get("/get-me" , async (req,res) => {
+
+    const jwt_token = req.cookies.jwt_token
+    // is line ke help se hume token mil jayega
+
+    const decode = jwt.verify(jwt_token , process.env.JWT_SECRET)
+    //is line se hum ye verify kar lete hai ki jo token hum laye hai kya vo humere hi server ne create kiya hai
+
+    console.log(decode)
+    //AGAR TOKEN HUMARA SAHI NIKLA THO CONSOLE PAR HUME USER KA DATA MIL JAYEGA
+
+    const user = await userModel.findById(decode.id)
+
+    res.json({
+        name:user.name,
+        email:user.email,
+    })
+
 })
 
 module.exports = authRouter
