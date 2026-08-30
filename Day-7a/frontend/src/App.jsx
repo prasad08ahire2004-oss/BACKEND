@@ -54,7 +54,7 @@ const App = () => {
       <div className='notes'>
 
         {
-          notes.map(note =>{
+          notes.map((note) =>{
             return (
               <div className='note' key={note.Name}>
 
