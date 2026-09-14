@@ -10,6 +10,4 @@ app.use(cookieparser())
 app.use("/api/auth" , authRouter)
 
 
-
-
 module.exports = app
